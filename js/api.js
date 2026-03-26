@@ -20,59 +20,78 @@
  * 
  * @throws {Error} Lança erro caso a cidade não seja encontrada ou a API falhe.
  */
-export async function getWeather(city) {
+/**
+ * Busca dados meteorológicos da cidade informada e de duas localizações próximas.
+ * Utiliza a API de geocoding para obter coordenadas e depois consulta o clima.
+ */
 
-    try {
+export async function getWeather(city){
 
-        // Buscar coordenadas da cidade
-        const geocodeUrl =
-            `https://geocoding-api.open-meteo.com/v1/search?name=${city}&count=1`;
+const geoUrl =
+`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1`;
 
-        const geoResponse = await fetch(geocodeUrl);
+const geoResponse = await fetch(geoUrl);
 
-        if (!geoResponse.ok) {
-            throw new Error("Erro ao buscar dados da cidade.");
-        }
+if(!geoResponse.ok){
+throw new Error("Erro ao buscar cidade");
+}
 
-        const geoData = await geoResponse.json();
+const geoData = await geoResponse.json();
 
-        // Verificar se a cidade foi encontrada
-        if (!geoData.results || geoData.results.length === 0) {
-            throw new Error("Cidade não encontrada.");
-        }
+if(!geoData.results){
+throw new Error("Cidade não encontrada");
+}
 
-        const location = geoData.results[0];
+const location = geoData.results[0];
 
-        const latitude = location.latitude;
-        const longitude = location.longitude;
+const { latitude, longitude, name, country } = location;
 
-        // Buscar clima usando as coordenadas
-        const weatherUrl =
-            `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current_weather=true`;
+async function fetchWeather(lat, lon){
 
-        const weatherResponse = await fetch(weatherUrl);
+const url =
+`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true`;
 
-        if (!weatherResponse.ok) {
-            throw new Error("Erro ao buscar dados meteorológicos.");
-        }
+const response = await fetch(url);
 
-        const weatherData = await weatherResponse.json();
+if(!response.ok){
+throw new Error("Erro ao buscar clima");
+}
 
-        // Retornar dados organizados
-        return {
-            city: location.name,
-            country: location.country,
-            latitude: latitude,
-            longitude: longitude,
-            temperature: weatherData.current_weather.temperature,
-            windspeed: weatherData.current_weather.windspeed
-        };
+const data = await response.json();
 
-    } catch (error) {
+return data.current_weather;
 
-        console.error("Erro na função getWeather:", error.message);
+}
 
-        throw error;
+const mainWeather = await fetchWeather(latitude, longitude);
 
-    }
+const nearby1 = await fetchWeather(latitude + 0.5, longitude + 0.5);
+
+const nearby2 = await fetchWeather(latitude - 0.5, longitude - 0.5);
+
+return {
+
+city: name,
+country,
+
+main: {
+temperature: mainWeather.temperature,
+windspeed: mainWeather.windspeed
+},
+
+nearby: [
+{
+latitude: latitude + 0.5,
+longitude: longitude + 0.5,
+temperature: nearby1.temperature
+},
+{
+latitude: latitude - 0.5,
+longitude: longitude - 0.5,
+temperature: nearby2.temperature
+}
+]
+
+};
+
 }

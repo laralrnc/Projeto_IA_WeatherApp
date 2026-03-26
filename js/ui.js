@@ -1,7 +1,5 @@
-
 /**
- * Exibe uma mensagem de carregamento enquanto os dados do clima estão sendo buscados.
- * Atualiza o elemento "loadingMessage" na interface.
+ * Exibe mensagem de carregamento.
  */
 export function showLoading(){
 
@@ -11,27 +9,27 @@ document.getElementById("loadingMessage").textContent =
 }
 
 /**
- * Remove a mensagem de carregamento da interface após a conclusão da busca.
+ * Remove mensagem de carregamento.
  */
 export function hideLoading(){
 
-document.getElementById("loadingMessage").textContent =
-"";
+document.getElementById("loadingMessage").textContent = "";
 
 }
 
 /**
- * Atualiza a interface da aplicação com os dados meteorológicos retornados pela API.
- * 
- * @function displayWeather
- * @param {Object} data - Objeto contendo os dados do clima.
- * 
- * @param {string} data.city - Nome da cidade.
- * @param {string} data.country - País da cidade.
- * @param {number} data.temperature - Temperatura atual.
- * @param {number} data.windspeed - Velocidade do vento.
- * @param {number} data.latitude - Latitude da cidade.
- * @param {number} data.longitude - Longitude da cidade.
+ * Limpa dados exibidos na interface antes de nova busca.
+ */
+export function clearWeather(){
+
+document.getElementById("cityName").textContent = "";
+document.getElementById("temperature").textContent = "";
+document.getElementById("details").textContent = "";
+
+}
+
+/**
+ * Atualiza a interface com os dados do clima.
  */
 export function displayWeather(data){
 
@@ -39,9 +37,16 @@ document.getElementById("cityName").textContent =
 `${data.city}, ${data.country}`;
 
 document.getElementById("temperature").textContent =
-`${data.temperature}°C`;
+`${data.main.temperature}°C`;
 
-document.getElementById("details").textContent =
-`Vento: ${data.windspeed} km/h | Latitude: ${data.latitude} | Longitude: ${data.longitude}`;
+document.getElementById("details").innerHTML = `
+Vento: ${data.main.windspeed} km/h <br><br>
+
+Clima em áreas próximas:<br>
+
+1️⃣ (${data.nearby[0].latitude}, ${data.nearby[0].longitude}) → ${data.nearby[0].temperature}°C<br>
+
+2️⃣ (${data.nearby[1].latitude}, ${data.nearby[1].longitude}) → ${data.nearby[1].temperature}°C
+`;
 
 }
