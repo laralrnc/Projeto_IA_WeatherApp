@@ -1,30 +1,53 @@
-
 import { getWeather } from "./api.js";
-import { displayWeather } from "./ui.js";
+import { displayWeather, showLoading, hideLoading } from "./ui.js";
 
 const button = document.getElementById("searchBtn");
+const input = document.getElementById("cityInput");
 
-button.addEventListener("click", async () => {
+function isValidCity(city){
 
-    const city = document.getElementById("cityInput").value;
+    // permite apenas letras e espaços
+    const regex = /^[A-Za-zÀ-ÿ\s]+$/;
+
+    return regex.test(city);
+}
+
+async function searchWeather(){
+
+    const city = input.value.trim();
 
     if(!city){
-        alert("Digite uma cidade.");
+        alert("Por favor, digite o nome de uma cidade.");
         return;
     }
 
-    try {
-        const weatherData = await getWeather(city);
-        displayWeather(weatherData);
-    } catch (error) {
-        alert(error.message);
+    if(!isValidCity(city)){
+        alert("Digite apenas letras no nome da cidade.");
+        return;
     }
 
-});
+    showLoading();
 
-// permitir buscar pressionando Enter
-document.getElementById("cityInput").addEventListener("keypress", (event) => {
-  if (event.key === "Enter") {
-    button.click();
-  }
+    try{
+
+        const weatherData = await getWeather(city);
+        displayWeather(weatherData);
+
+    }catch(error){
+
+        alert("Cidade não encontrada. Verifique a ortografia.");
+
+    }
+
+    hideLoading();
+}
+
+button.addEventListener("click", searchWeather);
+
+input.addEventListener("keypress", function(event){
+
+    if(event.key === "Enter"){
+        searchWeather();
+    }
+
 });

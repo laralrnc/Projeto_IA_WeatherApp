@@ -1,22 +1,39 @@
-
-body{
+body {
     font-family: Arial, sans-serif;
     text-align: center;
     margin-top: 60px;
+    background-color: #f0f8ff; /* Cor de fundo suave */
+    transition: background-color 0.5s ease; /* Transição suave para mudanças de fundo */
 }
 
-input{
-    padding: 8px;
-    font-size: 16px;
-}
-
-button{
-    padding: 8px 14px;
+button {
+    padding: 10px 18px;
     font-size: 16px;
     cursor: pointer;
+    background-color: #4CAF50; /* Cor do botão */
+    color: white;
+    border: none;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
 }
 
-#result{
-    margin-top: 20px;
+button:hover {
+    background-color: #45a049; /* Cor do botão ao passar o mouse */
+}
+
+#result {
+    margin-top: 25px;
     font-size: 20px;
+    color: #333;
+}
+
+.temperature {
+    font-size: 48px; /* Tamanho grande para a temperatura */
+    font-weight: bold;
+}
+
+.weather-icon {
+    width: 50px;
+    height: 50px;
+    vertical-align: middle;
 }
