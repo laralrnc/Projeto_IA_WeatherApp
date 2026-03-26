@@ -1,39 +1,67 @@
-body {
-    font-family: Arial, sans-serif;
-    text-align: center;
-    margin-top: 60px;
-    background-color: #f0f8ff; /* Cor de fundo suave */
-    transition: background-color 0.5s ease; /* Transição suave para mudanças de fundo */
+body{
+font-family: Arial, Helvetica, sans-serif;
+background: linear-gradient(135deg,#74b9ff,#dfe6e9);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
 }
 
-button {
-    padding: 10px 18px;
-    font-size: 16px;
-    cursor: pointer;
-    background-color: #4CAF50; /* Cor do botão */
-    color: white;
-    border: none;
-    border-radius: 5px;
-    transition: background-color 0.3s ease;
+.container{
+background:white;
+padding:40px;
+border-radius:12px;
+box-shadow:0px 10px 25px rgba(0,0,0,0.1);
+text-align:center;
+width:350px;
 }
 
-button:hover {
-    background-color: #45a049; /* Cor do botão ao passar o mouse */
+h1{
+margin-bottom:20px;
 }
 
-#result {
-    margin-top: 25px;
-    font-size: 20px;
-    color: #333;
+.search-box{
+margin-bottom:15px;
 }
 
-.temperature {
-    font-size: 48px; /* Tamanho grande para a temperatura */
-    font-weight: bold;
+input{
+padding:10px;
+width:65%;
+border-radius:6px;
+border:1px solid #ccc;
 }
 
-.weather-icon {
-    width: 50px;
-    height: 50px;
-    vertical-align: middle;
+button{
+padding:10px 15px;
+border:none;
+border-radius:6px;
+background:#2ecc71;
+color:white;
+font-weight:bold;
+cursor:pointer;
+}
+
+button:hover{
+background:#27ae60;
+}
+
+#loadingMessage{
+margin-top:10px;
+color:#555;
+}
+
+.temperature{
+font-size:48px;
+font-weight:bold;
+margin:10px 0;
+}
+
+.city{
+font-size:22px;
+font-weight:bold;
+}
+
+.details{
+margin-top:10px;
+color:#555;
 }

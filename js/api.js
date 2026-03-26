@@ -1,28 +1,34 @@
 export async function getWeather(city){
 
-    const geoUrl = `https://geocoding-api.open-meteo.com/v1/search?name=${city}&count=1`;
+const geoURL = `https://geocoding-api.open-meteo.com/v1/search?name=${city}&count=1`;
 
-    const geoResponse = await fetch(geoUrl);
-    const geoData = await geoResponse.json();
+const geoResponse = await fetch(geoURL);
+const geoData = await geoResponse.json();
 
-    if(!geoData.results){
-        throw new Error("Cidade não encontrada");
-    }
+if(!geoData.results){
+throw new Error("Cidade não encontrada");
+}
 
-    const { latitude, longitude, name, country } = geoData.results[0];
+const location = geoData.results[0];
 
-    const weatherUrl =
-        `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current_weather=true`;
+const latitude = location.latitude;
+const longitude = location.longitude;
 
-    const weatherResponse = await fetch(weatherUrl);
-    const weatherData = await weatherResponse.json();
+const weatherURL =
+`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current_weather=true`;
 
-    return {
-        city: name,
-        country: country,
-        latitude: latitude,
-        longitude: longitude,
-        temperature: weatherData.current_weather.temperature,
-        windspeed: weatherData.current_weather.windspeed
-    };
+const weatherResponse = await fetch(weatherURL);
+const weatherData = await weatherResponse.json();
+
+return{
+
+city: location.name,
+country: location.country,
+latitude: latitude,
+longitude: longitude,
+temperature: weatherData.current_weather.temperature,
+windspeed: weatherData.current_weather.windspeed
+
+};
+
 }
